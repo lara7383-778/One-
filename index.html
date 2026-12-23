@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#15120f">
+<title>ONE SHAWARMA | ون شاورما</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--black:#15120f;
+--dark:#211c17;
+--gold:#d5a64b;
+--cream:#fff4df;
+--red:#a83a27;
+--muted:#b5a797;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+background:var(--black);
+color:var(--cream);
+font-family:'Cairo',sans-serif;
+overflow-x:hidden;
+}
+.progress{
+position:fixed;top:0;right:0;height:3px;
+width:0;background:var(--gold);z-index:9999
+}
+.navbar{
+position:absolute;top:0;width:100%;z-index:10;
+padding:20px 7%;display:flex;align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #ffffff20;
+}
+.logo{
+font-size:25px;font-weight:900;color:var(--gold);
+letter-spacing:2px;line-height:1.3
+}
+.logo span{display:block;font-size:12px;color:white;letter-spacing:1px}
+.nav-links{display:flex;gap:25px}
+.nav-links a{
+color:white;text-decoration:none;font-size:13px;transition:.3s
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-label{font-size:11px;color:var(--gold);letter-spacing:2px}
+
+.hero{
+height:100vh;min-height:680px;max-height:900px;
+display:flex;align-items:center;justify-content:center;
+text-align:center;position:relative;overflow:hidden;
+background:
+linear-gradient(180deg,#0008 0%,#0005 45%,#15120f 100%),
+url('https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=1800') center/cover no-repeat;
+}
+.hero::after{
+content:"";position:absolute;inset:0;
+background:linear-gradient(110deg,transparent,#d5a64b18,transparent);
+animation:glow 7s ease-in-out infinite alternate;
+}
+.hero-content{
+position:relative;z-index:2;padding:25px;
+animation:heroIn 1.4s ease both;
+}
+.eyebrow{color:var(--gold);font-size:13px;letter-spacing:4px}
+.hero h1{
+font-size:clamp(55px,10vw,105px);
+font-weight:900;line-height:1.2;
+color:white;text-shadow:0 8px 30px #000;
+margin:15px 0;
+}
+.hero h2{font-size:27px;color:var(--gold);font-weight:700}
+.hero p{
+max-width:500px;margin:18px auto 0;
+line-height:2;color:#eee0cc;font-size:14px
+}
+.gold-line{width:70px;height:2px;background:var(--gold);margin:25px auto}
+.discover{
+display:inline-block;background:var(--gold);color:#17120c;
+text-decoration:none;padding:12px 32px;
+font-weight:800;font-size:13px;transition:.3s
+}
+.discover:hover{background:#f3d18c;transform:translateY(-4px)}
+.scroll{
+position:absolute;bottom:30px;right:50%;
+transform:translateX(50%);
+font-size:11px;letter-spacing:3px;color:var(--gold);
+animation:bounce 2s infinite;
+}
+
+.intro{text-align:center;padding:85px 20px 45px}
+.small-title{font-size:12px;color:var(--gold);letter-spacing:4px}
+.intro h2{font-size:34px;margin:12px 0}
+.intro p{font-size:13px;color:var(--muted);line-height:2}
+
+.filters{
+display:flex;justify-content:center;flex-wrap:wrap;
+gap:10px;padding:0 15px 40px
+}
+.filter{
+background:transparent;color:var(--cream);
+border:1px solid #655238;padding:10px 21px;
+font-family:inherit;font-size:13px;cursor:pointer;transition:.3s
+}
+.filter:hover,.filter.active{
+background:var(--gold);border-color:var(--gold);color:#17120c
+}
+.menu-container{max-width:1200px;margin:auto;padding:0 22px 90px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.food-card{
+background:var(--dark);border:1px solid #ffffff12;
+overflow:hidden;transition:transform .4s,border-color .4s
+}
+.food-card:hover{transform:translateY(-8px);border-color:#d5a64b88}
+.food-image{height:250px;overflow:hidden;position:relative;cursor:zoom-in;background:#28221b}
+.food-image img{
+width:100%;height:100%;object-fit:cover;
+display:block;transition:transform .8s ease
+}
+.food-card:hover .food-image img{transform:scale(1.1)}
+.image-overlay{
+position:absolute;inset:0;
+background:linear-gradient(transparent 55%,#0009);
+pointer-events:none
+}
+.zoom-label{
+position:absolute;bottom:12px;left:14px;
+font-size:10px;letter-spacing:2px;color:white
+}
+.food-info{padding:18px}
+.food-info h3{font-size:18px;font-weight:800}
+.food-info p{
+color:var(--muted);font-size:12px;
+line-height:1.9;margin:9px 0 15px;min-height:45px
+}
+.food-bottom{
+display:flex;align-items:center;justify-content:space-between;
+border-top:1px solid #ffffff17;padding-top:14px
+}
+.price{font-size:21px;color:var(--gold);font-weight:800}
+.currency{font-size:11px;color:var(--muted)}
+.tag{
+font-size:10px;color:var(--gold);
+border:1px solid #82663b;padding:4px 9px
+}
+
+.feature{
+display:grid;grid-template-columns:1fr 1fr;
+background:#211c17;overflow:hidden
+}
+.feature-image{height:430px;overflow:hidden}
+.feature-image img{
+width:100%;height:100%;object-fit:cover;transition:transform 1s
+}
+.feature:hover .feature-image img{transform:scale(1.07)}
+.feature-text{
+display:flex;flex-direction:column;justify-content:center;
+align-items:flex-start;padding:50px
+}
+.feature-text h2{font-size:35px;line-height:1.6;margin-top:15px}
+.feature-text p{font-size:13px;color:var(--muted);line-height:2.2;margin-top:12px}
+
+footer{
+background:#0b0a09;text-align:center;padding:55px 20px 25px;
+border-top:1px solid #ffffff12
+}
+.footer-logo{font-size:30px;font-weight:900;color:var(--gold)}
+footer p{font-size:12px;color:var(--muted);margin:10px 0}
+.copyright{border-top:1px solid #ffffff12;padding-top:20px;margin-top:30px;font-size:10px;color:#81796e}
+
+.reveal{opacity:0;transform:translateY(30px);transition:.8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+.lightbox{
+position:fixed;inset:0;z-index:9998;background:#000e;
+display:flex;align-items:center;justify-content:center;
+padding:20px;opacity:0;visibility:hidden;transition:.3s
+}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox img{max-width:95%;max-height:85vh;object-fit:contain;transform:scale(.9);transition:.3s}
+.lightbox.open img{transform:scale(1)}
+.close-lightbox{
+position:absolute;top:20px;left:20px;
+background:transparent;border:1px solid white;
+color:white;width:42px;height:42px;font-size:25px;cursor:pointer
+}
+
+@keyframes heroIn{
+from{opacity:0;transform:translateY(35px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes glow{from{opacity:.3}to{opacity:1}}
+@keyframes bounce{
+0%,100%{transform:translate(50%,0)}
+50%{transform:translate(50%,-9px)}
+}
+
+@media(max-width:850px){
+.menu-grid{grid-template-columns:repeat(2,1fr)}
+.feature-text{padding:30px}
+.feature-text h2{font-size:27px}
+}
+@media(max-width:600px){
+.navbar{padding:16px}
+.logo{font-size:21px}
+.nav-links{gap:12px}
+.nav-links a{font-size:10px}
+.nav-label{display:none}
+.hero{min-height:650px}
+.hero h1{font-size:58px}
+.hero h2{font-size:22px}
+.intro h2{font-size:28px}
+.menu-container{padding:0 14px 65px}
+.menu-grid{grid-template-columns:1fr;gap:18px}
+.food-image{height:240px}
+.feature{grid-template-columns:1fr}
+.feature-image{height:270px}
+.feature-text{padding:30px 23px}
+.feature-text h2{font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav class="navbar">
+<div class="logo">ONE SHAWARMA<span>ون شاورما</span></div>
+<div class="nav-links">
+<a href="#home">الرئيسية</a>
+<a href="#menu">المنيو</a>
+<a href="#about">عن المطعم</a>
+</div>
+<div class="nav-label">FRESH & DELICIOUS</div>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="eyebrow">WELCOME TO ONE SHAWARMA</div>
+<h1>ONE<br>SHAWARMA</h1>
+<h2>الشاورما على أصولها</h2>
+<div class="gold-line"></div>
+<p>نكهة غنية، مكونات طازجة، وطعم يستحق التجربة في كل لقمة.</p>
+<a href="#menu" class="discover">اكتشف المنيو</a>
+</div>
+<div class="scroll">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<section class="intro reveal" id="menu">
+<div class="small-title">OUR MENU</div>
+<h2>منيو ون شاورما</h2>
+<p>اختيارات متنوعة، نكهات مميزة، وتحضير بكل عناية.</p>
+</section>
+
+<div class="filters" id="filters">
+<button class="filter active" data-filter="all">جميع الأصناف</button>
+<button class="filter" data-filter="chicken">شاورما دجاج</button>
+<button class="filter" data-filter="meat">شاورما لحم</button>
+<button class="filter" data-filter="meals">الوجبات</button>
+<button class="filter" data-filter="sides">المقبلات</button>
+<button class="filter" data-filter="drinks">المشروبات</button>
+</div>
+
+<main class="menu-container">
+<div class="menu-grid">
+
+<article class="food-card reveal" data-category="chicken">
+<div class="food-image">
+<img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=800" alt="شاورما دجاج">
+<div class="image-overlay"></div><span class="zoom-label">VIEW DISH</span>
+</div>
+<div class="food-info">
+<h3>شاورما دجاج</h3>
+<p>دجاج متبل، ثوم كريمي، مخلل وخبز طازج.</p>
+<div class="food-bottom"><span class="price">12 <span class="currency">ر.س</span></span><span class="tag">POPULAR</span></div>
+</div>
+</article>
+
+<article class="food-card reveal" data-category="chicken">
+<div class="food-image">
+<img src="https://images.unsplash.com/photo-1561651823-34feb02250e4?w=800" alt="شاورما عربي">
+<div class="image-overlay"></div><span class="zoom-label">VIEW DISH</span>
+</div>
+<div class="food-info">
+<h3>شاورما عربي</h3>
+<p>قطع شاورما دجاج مع البطاطس والثومية.</p>
+<div class="food-bottom"><span class="price">22 <span class="currency">ر.س</span></span><span class="tag">BEST SELLER</span></div>
+</div>
+</article>
+
+<article class="food-card reveal" data-category="chicken">
+<div class="food-image">
+<img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800" alt="شاورما صاج">
+<div class="image-overlay"></div><span class="zoom-label">VIEW DISH</span>
+</div>
+<div class="food-info">
+<h3>شاورما صاج</h3>
+<p>خبز صاج محمص محشو بالشاورما والصوص الخاص.</p>
+<div class="food-bottom"><span class="price">16 <span class="currency">ر.س</span></span><span class="tag">SPECIAL</span></div>
+</div>
+</article>
+
+<article class="food-card reveal" data-category="meat">
+<div class="food-image">
+<img src="https://images.unsplash.com/photo-1561651823-34feb02250e4?w=800" alt="شاورما لحم">
+<div class="image-overlay"></div><span class="zoom-label">VIEW DISH</span>
+</div>
+<div class="food-info">
+<h3>شاورما لحم</h3>
+<p>شرائح لحم متبلة مع الطحينة والمخلل.</p>
+<div class="food-bottom"><span class="price">18 <span class="currency">ر.س</span></span><span class="tag">SIGNATURE</span></div>
+</div>
+</article>
+
+<article class="food-card reveal" data-category="meals">
+<div class="food-image">
+<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800" alt="بطاطس">
+<div class="image-overlay"></div><span class="zoom-label">VIEW DISH</span>
+</div>
+<div class="food-info">
+<h3>بطاطس ذهبية</h3>
+<p>بطاطس مقلية مقرمشة مع التوابل الخاصة.</p>
+<div class="food-bottom"><span class="price">10 <span class="currency">ر.س</span></span><span class="tag">SIDE DISH</span></div>
+</div>
+</article>
+
+<article class="food-card reveal" data-category="meals">
+<div class="food-image">
+<img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=800" alt="وجبة شاورما">
+<div class="image-overlay"></div><span class="zoom-label">VIEW DISH</span>
+</div>
+<div class="food-info">
+<h3>وجبة ون</h3>
+<p>شاورما دجاج مع البطاطس والثومية والمخلل.</p>
+<div class="food-bottom"><span class="price">29 <span class="currency">ر.س</span></span><span class="tag">ONE SPECIAL</span></div>
+</div>
+</article>
+
+<article class="food-card reveal" data-category="sides">
+<div class="food-image">
+<img src="https://images.unsplash.com/photo-1520201163981-8cc95007dd2a?w=800" alt="مقبلات">
+<div class="image-overlay"></div><span class="zoom-label">VIEW DISH</span>
+</div>
+<div class="food-info">
+<h3>مقبلات متنوعة</h3>
+<p>تشكيلة مقرمشة تقدم مع صوصات المطعم.</p>
+<div class="food-bottom"><span class="price">15 <span class="currency">ر.س</span></span><span class="tag">STARTER</span></div>
+</div>
+</article>
+
+<article class="food-card reveal" data-category="drinks">
+<div class="food-image">
+<img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800" alt="عصير">
+<div class="image-overlay"></div><span class="zoom-label">VIEW DISH</span>
+</div>
+<div class="food-info">
+<h3>عصير طبيعي</h3>
+<p>عصير منعش يقدم بارداً.</p>
+<div class="food-bottom"><span class="price">12 <span class="currency">ر.س</span></span><span class="tag">FRESH</span></div>
+</div>
+</article>
+
+<article class="food-card reveal" data-category="drinks">
+<div class="food-image">
+<img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=800" alt="مشروب بارد">
+<div class="image-overlay"></div><span class="zoom-label">VIEW DISH</span>
+</div>
+<div class="food-info">
+<h3>مشروب بارد</h3>
+<p>مشروب منعش مع الثلج.</p>
+<div class="food-bottom"><span class="price">7 <span class="currency">ر.س</span></span><span class="tag">COLD DRINK</span></div>
+</div>
+</article>
+
+</div>
+</main>
+
+<section class="feature reveal" id="about">
+<div class="feature-image">
+<img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=1000" alt="شاورما">
+</div>
+<div class="feature-text">
+<div class="small-title">THE ONE EXPERIENCE</div>
+<h2>طعم يفرق<br>من أول لقمة.</h2>
+<p>في ون شاورما، نهتم بالتفاصيل ونقدم نكهات تحب ترجع لها مرة بعد مرة.</p>
+<div class="gold-line" style="margin:25px 0"></div>
+</div>
+</section>
+
+<footer>
+<div class="footer-logo">ONE SHAWARMA</div>
+<p>ون شاورما | الشاورما على أصولها</p>
+<div class="copyright">© 2026 ONE SHAWARMA. ALL RIGHTS RESERVED.</div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+<button class="close-lightbox" id="closeLightbox">×</button>
+<img src="" alt="صورة الطبق" id="lightboxImage">
+</div>
+
+<script>
+// تصنيف الأصناف
+const filters=document.querySelectorAll('.filter');
+const cards=document.querySelectorAll('.food-card');
+
+filters.forEach(button=>{
+button.addEventListener('click',()=>{
+filters.forEach(item=>item.classList.remove('active'));
+button.classList.add('active');
+const category=button.dataset.filter;
+
+cards.forEach(card=>{
+const show=category==='all'||card.dataset.category===category;
+card.style.display=show?'block':'none';
+if(show){
+card.animate([
+{opacity:0,transform:'translateY(18px)'},
+{opacity:1,transform:'translateY(0)'}
+],{duration:450,easing:'ease-out'});
+}
+});
+});
+});
+
+// ظهور العناصر عند التمرير
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// شريط تقدم القراءة
+window.addEventListener('scroll',()=>{
+const total=document.documentElement.scrollHeight-window.innerHeight;
+const amount=total>0?(window.scrollY/total)*100:0;
+document.getElementById('progress').style.width=amount+'%';
+});
+
+// تكبير صور الأطباق
+const lightbox=document.getElementById('lightbox');
+const lightboxImage=document.getElementById('lightboxImage');
+
+document.querySelectorAll('.food-image img').forEach(img=>{
+img.addEventListener('click',()=>{
+lightboxImage.src=img.src;
+lightbox.classList.add('open');
+});
+});
+
+function closeLightbox(){
+lightbox.classList.remove('open');
+}
+
+document.getElementById('closeLightbox').addEventListener('click',closeLightbox);
+
+lightbox.addEventListener('click',event=>{
+if(event.target===lightbox)closeLightbox();
+});
+
+document.addEventListener('keydown',event=>{
+if(event.key==='Escape')closeLightbox();
+});
+</script>
+
+</body>
+</html>
